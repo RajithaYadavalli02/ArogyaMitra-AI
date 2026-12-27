@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en" data-text-size="normal" data-contrast="normal" data-readable-font="off">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="ArogyaMitra AI — Your health, your language, your voice. Multilingual general health information and doctor consultation starter platform."
+  />
+  <title>ArogyaMitra AI — Your health, your language, your voice.</title>
+  <link rel="stylesheet" href="styles.css?v=6" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip_to_content">Skip to main content</a>
+
+  <!-- Top Medical Safety Strip -->
+  <div class="safety-strip" role="note" aria-label="Medical safety notice">
+    <div class="container safety-strip-inner">
+      <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        <path d="M12 8v4" />
+        <path d="M12 16h.01" />
+      </svg>
+      <p>
+        <strong data-i18n="safety_label">Medical Safety Notice:</strong>
+        <span data-i18n="safety_banner">
+          ArogyaMitra AI provides general health information only and does not independently diagnose conditions or prescribe medicines. In an emergency, call local emergency services immediately (e.g., 108 / 112).
+        </span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="ArogyaMitra AI Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z" />
+            <path d="M7 12h2.5l1.5-2.5 2 5 1.5-2.5H17" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">ArogyaMitra AI</span>
+          <span class="brand-tagline-mini" data-i18n="tagline_short">Multilingual Health Companion</span>
+        </span>
+      </a>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+        <a href="#home" class="nav-link active" data-i18n="nav_home">Home</a>
+        <a href="#assistant" class="nav-link" data-i18n="nav_assistant">AI Health Assistant</a>
+        <a href="#consultation" class="nav-link" data-i18n="nav_consultation">Doctor Consultation</a>
+        <a href="#account" class="nav-link" id="nav-account-link">Account</a>
+        <a href="#accessibility" class="nav-link" data-i18n="nav_accessibility">Accessibility</a>
+        <a href="#about" class="nav-link" data-i18n="nav_about">About</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="language-control">
+          <label for="language-select" class="sr-only" data-i18n="select_language_label">Select language</label>
+          <svg class="icon icon-sm lang-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M2 12h20" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          <select id="language-select" aria-label="Select language">
+            <option value="en">English</option>
+            <option value="te">తెలుగు (Telugu)</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+            <option value="ml">മലയാളം (Malayalam)</option>
+          </select>
+        </div>
+
+        <button
+          id="menu-toggle"
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="dot" aria-hidden="true"></span>
+            <span data-i18n="hero_eyebrow">Patient-friendly • Multilingual • Safe-first</span>
+          </div>
+
+          <h1 class="hero-title" data-i18n="hero_title">
+            Trusted health guidance designed around every patient.
+          </h1>
+
+          <p class="hero-tagline" data-i18n="hero_tagline">Your health, your language, your voice.</p>
+          <p id="english-tagline-echo" class="hero-tagline-echo" hidden>
+            Your health, your language, your voice.
+          </p>
+
+          <p class="hero-description" data-i18n="hero_description">
+            Explore clear, everyday health information in Telugu, English, Hindi, Kannada, Tamil, or Malayalam. Type a question, try voice input, or prepare a consultation request for a qualified doctor.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#assistant" class="btn btn-primary">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+              <span data-i18n="cta_text_assistant">Start Text Assistant</span>
+            </a>
+            <button type="button" id="hero-voice-btn" class="btn btn-secondary">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" y1="19" x2="12" y2="23" />
+                <line x1="8" y1="23" x2="16" y2="23" />
+              </svg>
+              <span data-i18n="cta_voice_assistant">Try Voice Input</span>
+            </button>
+            <a href="#consultation" class="btn btn-outline">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4.5 12.5l4-4a3 3 0 0 1 4.2 0l1.3 1.3" />
+                <path d="M14 5a2 2 0 1 0 4 0v4a6 6 0 0 1-12 0V5a2 2 0 1 0 4 0" />
+                <path d="M12 15v2a4 4 0 0 0 8 0v-2" />
+                <circle cx="20" cy="13" r="2" />
+              </svg>
+              <span data-i18n="cta_consult_doctor">Request Doctor Consultation</span>
+            </a>
+          </div>
+
+          <div class="language-pills" role="group" aria-label="Quick language switcher">
+            <button type="button" class="lang-pill active" data-lang="en">English</button>
+            <button type="button" class="lang-pill" data-lang="te">తెలుగు</button>
+            <button type="button" class="lang-pill" data-lang="hi">हिन्दी</button>
+            <button type="button" class="lang-pill" data-lang="kn">ಕನ್ನಡ</button>
+            <button type="button" class="lang-pill" data-lang="ta">தமிழ்</button>
+            <button type="button" class="lang-pill" data-lang="ml">മലയാളം</button>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Platform highlights">
+          <div class="hero-card">
+            <h2 class="hero-card-title" data-i18n="quick_start_title">How ArogyaMitra Helps</h2>
+            <ul class="feature-list">
+              <li>
+                <span class="icon-circle" aria-hidden="true">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 8h14M5 12h10M5 16h7" />
+                  </svg>
+                </span>
+                <div>
+                  <strong data-i18n="highlight_1_title">Plain-Language Guidance</strong>
+                  <p data-i18n="highlight_1_desc">Simple wellness and care information built for easy reading.</p>
+                </div>
+              </li>
+              <li>
+                <span class="icon-circle" aria-hidden="true">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                  </svg>
+                </span>
+                <div>
+                  <strong data-i18n="highlight_2_title">Text &amp; Voice Entry Points</strong>
+                  <p data-i18n="highlight_2_desc">Type questions or speak using your browser’s speech recognition.</p>
+                </div>
+              </li>
+              <li>
+                <span class="icon-circle" aria-hidden="true">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="M9 12l2 2 4-4" />
+                  </svg>
+                </span>
+                <div>
+                  <strong data-i18n="highlight_3_title">Safety First Always</strong>
+                  <p data-i18n="highlight_3_desc">Never diagnoses independently or prescribes medicines—always points to licensed clinicians.</p>
+                </div>
+              </li>
+            </ul>
+
+            <div class="hero-status-bar">
+              <div>
+                <span class="status-label" data-i18n="backend_status_label">API Status</span>
+                <span id="hero-health-summary" class="status-value" data-i18n="status_not_checked">Not checked yet</span>
+              </div>
+              <button type="button" id="check-health-btn" class="btn btn-sm btn-outline" data-i18n="check_health_btn">
+                Check /health
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- AI Health Assistant Section -->
+    <section id="assistant" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-row">
+            <h2 data-i18n="assistant_heading">AI Health Assistant</h2>
+            <span id="assistant-mode-badge" class="badge badge-prototype">Safe Fallback Mode</span>
+          </div>
+          <p class="section-subtitle" data-i18n="assistant_subtitle">
+            Ask a general health question using text or voice. Requests are checked by our FastAPI backend safety guard before returning safe general guidance or calling a configured AI provider.
+          </p>
+        </div>
+
+        <div class="assistant-layout">
+          <!-- Mode cards + quick prompts -->
+          <div class="assistant-sidebar">
+            <div class="card mode-card">
+              <div class="mode-card-header">
+                <span class="icon-circle" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                </span>
+                <div>
+                  <h3 data-i18n="text_mode_title">Text Assistant</h3>
+                  <span class="meta-note">Connected to POST /api/chat</span>
+                </div>
+              </div>
+              <p data-i18n="text_mode_desc">Ask everyday wellness questions in plain text. Safety guards flag emergency signs and prescription requests.</p>
+              <div class="prompt-chips" role="group" aria-label="Sample questions">
+                <button type="button" class="chip" data-prompt="I have a fever and headache">Fever + headache</button>
+                <button type="button" class="chip" data-prompt="I have a mild fever since yesterday">Mild fever</button>
+                <button type="button" class="chip" data-prompt="I have a common cold and mild cough">Cold &amp; cough</button>
+                <button type="button" class="chip" data-prompt="How can I stay hydrated during summer?">Hydration tips</button>
+                <button type="button" class="chip" data-prompt="Can you prescribe medicine for my cough?">Test prescription guard</button>
+                <button type="button" class="chip" data-prompt="I have severe chest pain right now">Test emergency guard</button>
+              </div>
+            </div>
+
+            <div class="card mode-card">
+              <div class="mode-card-header">
+                <span class="icon-circle icon-circle-blue" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                    <line x1="12" y1="19" x2="12" y2="23" />
+                  </svg>
+                </span>
+                <div>
+                  <h3 data-i18n="voice_mode_title">Voice Assistant</h3>
+                  <span class="meta-note" data-i18n="voice_mode_meta">Browser speech prototype</span>
+                </div>
+              </div>
+              <p data-i18n="voice_mode_desc">Uses your browser’s built-in Speech Recognition API in the selected language when supported.</p>
+              <div class="voice-controls">
+                <button type="button" id="voice-toggle-btn" class="btn btn-secondary btn-full">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                  </svg>
+                  <span id="voice-btn-label" data-i18n="voice_start">Start Voice Input</span>
+                </button>
+                <button type="button" id="read-aloud-btn" class="btn btn-outline btn-full">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                  </svg>
+                  <span data-i18n="read_aloud_btn">Read Last Reply Aloud</span>
+                </button>
+              </div>
+              <p id="voice-status" class="status-hint" role="status" aria-live="polite" data-i18n="voice_idle">
+                Voice input is ready. Click “Start Voice Input” to speak.
+              </p>
+            </div>
+          </div>
+
+          <!-- Interactive Chat Card -->
+          <div class="card chat-card">
+            <div class="chat-header">
+              <div>
+                <h3 data-i18n="chat_window_title">Health Information Preview</h3>
+                <span class="chat-lang-indicator">
+                  <span data-i18n="active_language_label">Active language:</span>
+                  <strong id="active-lang-name">English</strong>
+                </span>
+              </div>
+              <button type="button" id="clear-chat-btn" class="btn btn-sm btn-outline" data-i18n="clear_chat">
+                Clear
+              </button>
+            </div>
+
+            <div class="inline-notice" role="note">
+              <strong data-i18n="reminder_label">Reminder:</strong>
+              <span data-i18n="assistant_safety_note">
+                General information only—no diagnosis or medicine prescriptions. Urgent symptoms are directed to emergency care.
+              </span>
+            </div>
+
+            <div id="context-bar" class="context-bar" role="status" aria-live="polite" hidden></div>
+
+            <div id="chat-messages" class="chat-messages" role="log" aria-live="polite" aria-label="Assistant conversation">
+              <!-- Initial welcome bubble inserted by JS -->
+            </div>
+
+            <form id="chat-form" class="chat-form" novalidate>
+              <label for="chat-input" class="sr-only" data-i18n="chat_input_label">Type your health question</label>
+              <textarea
+                id="chat-input"
+                rows="2"
+                maxlength="1000"
+                data-i18n-placeholder="chat_placeholder"
+                placeholder="Ask a general health question (e.g., tips for hydration or sleep)..."
+              ></textarea>
+              <div class="chat-form-footer">
+                <span id="chat-char-count" class="meta-note">0 / 1000</span>
+                <div class="chat-form-actions">
+                  <button type="button" id="inline-mic-btn" class="btn btn-outline icon-only-btn" aria-label="Use voice input" title="Use voice input">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                      <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                    </svg>
+                  </button>
+                  <button type="submit" id="send-chat-btn" class="btn btn-primary">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="22" y1="2" x2="11" y2="13" />
+                      <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                    </svg>
+                    <span id="send-btn-label" data-i18n="send_btn">Send</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Doctor Consultation Section -->
+    <section id="consultation" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-row">
+            <h2 data-i18n="consult_heading">Doctor Consultation</h2>
+            <span class="badge badge-prototype" data-i18n="badge_prototype">Prototype Request Form</span>
+          </div>
+          <p class="section-subtitle" data-i18n="consult_subtitle">
+            For personal diagnosis, treatment plans, or medicine prescriptions, always speak with a qualified doctor. Submit a sample request below to preview how consultation intake will work.
+          </p>
+        </div>
+
+        <div class="consult-grid">
+          <div class="consult-steps">
+            <div class="card step-card">
+              <div class="step-num" aria-hidden="true">1</div>
+              <div>
+                <h3 data-i18n="step_1_title">Share Your Concern</h3>
+                <p data-i18n="step_1_desc">Note your symptoms, duration, and questions before your appointment.</p>
+              </div>
+            </div>
+            <div class="card step-card">
+              <div class="step-num" aria-hidden="true">2</div>
+              <div>
+                <h3 data-i18n="step_2_title">Choose Your Language</h3>
+                <p data-i18n="step_2_desc">Select Telugu, English, Hindi, Kannada, Tamil, or Malayalam for comfort and clarity.</p>
+              </div>
+            </div>
+            <div class="card step-card">
+              <div class="step-num" aria-hidden="true">3</div>
+              <div>
+                <h3 data-i18n="step_3_title">Connect With a Clinician</h3>
+                <p data-i18n="step_3_desc">Request a phone, video, or in-person clinic visit with a licensed healthcare professional.</p>
+              </div>
+            </div>
+
+            <div class="card emergency-card" role="note">
+              <div class="emergency-card-title">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                  <line x1="12" y1="9" x2="12" y2="13" />
+                  <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+                <span data-i18n="emergency_title">Medical Emergencies</span>
+              </div>
+              <p data-i18n="emergency_desc">
+                Do not use this form for urgent symptoms like chest pain, trouble breathing, heavy bleeding, or unconsciousness. Call your local emergency service immediately (108 / 112 in India).
+              </p>
+            </div>
+          </div>
+
+          <div class="card consult-form-card">
+            <h3 data-i18n="consult_form_title">Request a Consultation</h3>
+            <p class="form-disclaimer" data-i18n="consult_prototype_notice">
+              Prototype notice: Submissions stay inside your browser only—no real appointment is scheduled yet.
+            </p>
+
+            <form id="consult-form" novalidate>
+              <div class="form-group">
+                <label for="patient-name" data-i18n="label_name">Full Name</label>
+                <input
+                  id="patient-name"
+                  name="patientName"
+                  type="text"
+                  required
+                  autocomplete="name"
+                  placeholder="Enter your name"
+                />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="consult-language" data-i18n="label_pref_lang">Preferred Language</label>
+                  <select id="consult-language" name="language">
+                    <option value="en">English</option>
+                    <option value="te">తెలుగు (Telugu)</option>
+                    <option value="hi">हिन्दी (Hindi)</option>
+                    <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                    <option value="ta">தமிழ் (Tamil)</option>
+                    <option value="ml">മലയാളം (Malayalam)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="consult-mode" data-i18n="label_consult_mode">Consultation Mode</label>
+                  <select id="consult-mode" name="mode">
+                    <option value="video" data-i18n="mode_video">Video Call</option>
+                    <option value="phone" data-i18n="mode_phone">Phone Call</option>
+                    <option value="in_person" data-i18n="mode_in_person">In-Person Clinic</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="consult-time" data-i18n="label_time">Preferred Time Window</label>
+                <select id="consult-time" name="timeWindow">
+                  <option value="morning" data-i18n="time_morning">Morning (9:00 AM – 12:00 PM)</option>
+                  <option value="afternoon" data-i18n="time_afternoon">Afternoon (12:00 PM – 4:00 PM)</option>
+                  <option value="evening" data-i18n="time_evening">Evening (4:00 PM – 8:00 PM)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="consult-reason" data-i18n="label_reason">Brief Reason for Consultation</label>
+                <textarea
+                  id="consult-reason"
+                  name="reason"
+                  rows="3"
+                  required
+                  placeholder="Describe your general concern or questions for the doctor (avoid sharing emergency symptoms here)."
+                ></textarea>
+              </div>
+
+              <div class="form-group checkbox-group">
+                <input id="consult-consent" name="consent" type="checkbox" required />
+                <label for="consult-consent" data-i18n="label_consent">
+                  I understand this is a prototype request form and not a real medical booking.
+                </label>
+              </div>
+
+              <p id="consult-error" class="form-error" role="alert" hidden></p>
+
+              <button type="submit" class="btn btn-primary btn-full" data-i18n="submit_consult_btn">
+                Submit Consultation Request (Prototype)
+              </button>
+            </form>
+
+            <div id="consult-confirmation" class="confirmation-box" role="status" aria-live="polite" hidden>
+              <div class="confirmation-head">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+                <strong data-i18n="consult_confirm_title">Prototype Request Saved Locally</strong>
+              </div>
+              <p id="consult-confirm-details"></p>
+              <button type="button" id="consult-reset-btn" class="btn btn-sm btn-outline" data-i18n="new_request_btn">
+                Create Another Request
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Patient Account & Dashboard Section -->
+    <section id="account" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-row">
+            <h2>Patient Account &amp; Dashboard</h2>
+            <span id="account-status-badge" class="badge badge-prototype">Signed Out</span>
+          </div>
+          <p class="section-subtitle">
+            Create a lightweight account to save your preferred language and access your patient dashboard. We do not collect unnecessary sensitive medical data.
+          </p>
+        </div>
+
+        <!-- Signed-out view: Login / Register -->
+        <div id="auth-panel" class="card-grid card-grid-2 auth-layout">
+          <div class="card">
+            <div class="auth-tabs" role="tablist" aria-label="Patient account options">
+              <button
+                type="button"
+                id="tab-login"
+                class="auth-tab active"
+                role="tab"
+                aria-selected="true"
+                aria-controls="login-form-panel"
+              >
+                Sign In
+              </button>
+              <button
+                type="button"
+                id="tab-register"
+                class="auth-tab"
+                role="tab"
+                aria-selected="false"
+                aria-controls="register-form-panel"
+              >
+                Create Account
+              </button>
+            </div>
+
+            <div id="auth-feedback" class="form-error" role="alert" hidden></div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form" role="tabpanel" aria-labelledby="tab-login" novalidate>
+              <div class="form-group">
+                <label for="login-email">Email Address</label>
+                <input
+                  id="login-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  required
+                  placeholder="you@example.com"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="login-password">Password</label>
+                <input
+                  id="login-password"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  required
+                  placeholder="Enter your password"
+                />
+              </div>
+
+              <button type="submit" id="login-submit-btn" class="btn btn-primary btn-full">
+                Sign In
+              </button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register-form" class="auth-form" role="tabpanel" aria-labelledby="tab-register" novalidate hidden>
+              <div class="form-group">
+                <label for="register-name">Full Name</label>
+                <input
+                  id="register-name"
+                  name="full_name"
+                  type="text"
+                  autocomplete="name"
+                  minlength="2"
+                  maxlength="100"
+                  required
+                  placeholder="Enter your full name"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="register-email">Email Address</label>
+                <input
+                  id="register-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  maxlength="254"
+                  required
+                  placeholder="you@example.com"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="register-password">Password</label>
+                <input
+                  id="register-password"
+                  name="password"
+                  type="password"
+                  autocomplete="new-password"
+                  minlength="8"
+                  maxlength="128"
+                  required
+                  placeholder="At least 8 characters (letter + number)"
+                />
+                <p class="field-hint">
+                  Minimum 8 characters, including at least one letter and one number. Stored securely as a salted scrypt hash.
+                </p>
+              </div>
+
+              <div class="form-group">
+                <label for="register-language">Preferred Language</label>
+                <select id="register-language" name="preferred_language">
+                  <option value="en">English</option>
+                  <option value="te">తెలుగు (Telugu)</option>
+                  <option value="hi">हिन्दी (Hindi)</option>
+                  <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                  <option value="ta">தமிழ் (Tamil)</option>
+                  <option value="ml">മലയാളം (Malayalam)</option>
+                </select>
+              </div>
+
+              <button type="submit" id="register-submit-btn" class="btn btn-primary btn-full">
+                Create Patient Account
+              </button>
+            </form>
+          </div>
+
+          <div class="card privacy-card">
+            <h3>Privacy &amp; Account Security</h3>
+            <ul class="privacy-list">
+              <li>Only your name, email, hashed password, and preferred language are stored.</li>
+              <li>No Aadhaar, phone number, diagnoses, or medical records are requested.</li>
+              <li>Passwords are never stored in plain text (salted <code>scrypt</code> hashing).</li>
+              <li>Sessions use revocable server-side tokens in an <code>HttpOnly</code> cookie.</li>
+            </ul>
+            <div class="inline-notice" role="note">
+              <strong>Note:</strong> You can still use the multilingual AI Health Assistant, voice input, accessibility settings, and doctor consultation preview without signing in.
+            </div>
+          </div>
+        </div>
+
+        <!-- Signed-in view: Basic Patient Dashboard -->
+        <div id="dashboard-panel" class="dashboard-panel" hidden>
+          <div class="card dashboard-header-card">
+            <div>
+              <span class="status-label">Patient Dashboard</span>
+              <h3 id="dashboard-greeting">Welcome back</h3>
+              <p id="dashboard-email" class="meta-note"></p>
+            </div>
+            <button type="button" id="logout-btn" class="btn btn-outline">
+              Log Out
+            </button>
+          </div>
+
+          <div class="card-grid card-grid-2 dashboard-grid">
+            <div class="card">
+              <h3>Your Preferences</h3>
+              <div id="dashboard-feedback" class="form-success" role="status" aria-live="polite" hidden></div>
+              <form id="preferences-form" novalidate>
+                <div class="form-group">
+                  <label for="pref-full-name">Full Name</label>
+                  <input id="pref-full-name" type="text" minlength="2" maxlength="100" required />
+                </div>
+                <div class="form-group">
+                  <label for="pref-language">Preferred Language</label>
+                  <select id="pref-language">
+                    <option value="en">English</option>
+                    <option value="te">తెలుగు (Telugu)</option>
+                    <option value="hi">हिन्दी (Hindi)</option>
+                    <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                    <option value="ta">தமிழ் (Tamil)</option>
+                    <option value="ml">മലയാളം (Malayalam)</option>
+                  </select>
+                </div>
+                <button type="submit" id="save-prefs-btn" class="btn btn-primary">
+                  Save Preferences
+                </button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h3>Account Summary &amp; Quick Actions</h3>
+              <dl class="account-meta-list">
+                <div>
+                  <dt>Member Since</dt>
+                  <dd id="dashboard-created-at">—</dd>
+                </div>
+                <div>
+                  <dt>Session Expires</dt>
+                  <dd id="dashboard-session-expires">—</dd>
+                </div>
+                <div>
+                  <dt>Assistant Mode</dt>
+                  <dd id="dashboard-assistant-mode">—</dd>
+                </div>
+              </dl>
+              <div class="link-row">
+                <a href="#assistant" class="btn btn-sm btn-primary">Open AI Health Assistant</a>
+                <a href="#consultation" class="btn btn-sm btn-outline">Doctor Consultation</a>
+              </div>
+              <p id="dashboard-privacy-note" class="meta-note dashboard-privacy"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Accessibility Section -->
+    <section id="accessibility" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="a11y_heading">Accessibility Controls</h2>
+          <p class="section-subtitle" data-i18n="a11y_subtitle">
+            Personalize your reading experience. Settings are saved automatically in your browser.
+          </p>
+        </div>
+
+        <div class="card-grid card-grid-3">
+          <div class="card a11y-card">
+            <div class="a11y-card-head">
+              <span class="icon-circle" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="4 7 4 4 20 4 20 7" />
+                  <line x1="9" y1="20" x2="15" y2="20" />
+                  <line x1="12" y1="4" x2="12" y2="20" />
+                </svg>
+              </span>
+              <h3 data-i18n="text_size_title">Text Size</h3>
+            </div>
+            <p data-i18n="text_size_desc">Adjust page font size for comfortable reading on any screen.</p>
+            <div class="segmented-controls" role="group" aria-label="Text size options">
+              <button type="button" class="seg-btn active" data-text-size-btn="normal" aria-pressed="true">A</button>
+              <button type="button" class="seg-btn" data-text-size-btn="large" aria-pressed="false">A+</button>
+              <button type="button" class="seg-btn" data-text-size-btn="xlarge" aria-pressed="false">A++</button>
+            </div>
+          </div>
+
+          <div class="card a11y-card">
+            <div class="a11y-card-head">
+              <span class="icon-circle" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" />
+                </svg>
+              </span>
+              <h3 data-i18n="contrast_title">High Contrast</h3>
+            </div>
+            <p data-i18n="contrast_desc">Switch to a strong dark theme with sharp borders and brighter highlights.</p>
+            <button
+              type="button"
+              id="contrast-toggle-btn"
+              class="btn btn-outline btn-full"
+              aria-pressed="false"
+            >
+              <span data-i18n="contrast_enable">Enable High Contrast</span>
+            </button>
+          </div>
+
+          <div class="card a11y-card">
+            <div class="a11y-card-head">
+              <span class="icon-circle" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                </svg>
+              </span>
+              <h3 data-i18n="readable_font_title">Readable Font Mode</h3>
+            </div>
+            <p data-i18n="readable_font_desc">Increase letter spacing, line height, and use a clear sans-serif font.</p>
+            <button
+              type="button"
+              id="readable-font-btn"
+              class="btn btn-outline btn-full"
+              aria-pressed="false"
+            >
+              <span data-i18n="readable_font_enable">Enable Readable Font</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card a11y-tips">
+          <h3 data-i18n="keyboard_title">Keyboard-Friendly Navigation</h3>
+          <p data-i18n="keyboard_desc">
+            Use Tab and Shift+Tab to move between links, inputs, and controls. Press Enter or Space to activate buttons, Escape to close the mobile menu, and use the “Skip to main content” link at the top of the page.
+          </p>
+          <button type="button" id="reset-a11y-btn" class="btn btn-sm btn-outline" data-i18n="reset_a11y">
+            Reset Display Settings
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & System Status Section -->
+    <section id="about" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="about_heading">About ArogyaMitra AI</h2>
+          <p class="section-subtitle" data-i18n="about_subtitle">
+            Built to make basic, trustworthy health literacy more approachable across Indian languages while keeping licensed doctors at the center of care.
+          </p>
+        </div>
+
+        <div class="card-grid card-grid-2">
+          <div class="card">
+            <h3 data-i18n="about_safety_title">Our Safety Commitment</h3>
+            <p data-i18n="about_safety_body">
+              ArogyaMitra AI is strictly a general health information companion. It does not independently diagnose illnesses, interpret emergency conditions, or prescribe medicines or dosages. Whenever symptoms persist, worsen, or feel urgent, please consult a qualified healthcare professional.
+            </p>
+            <div class="link-row">
+              <a href="/docs" class="btn btn-sm btn-outline" data-i18n="api_docs_link">View FastAPI Docs (/docs)</a>
+              <a href="/health" class="btn btn-sm btn-outline" data-i18n="health_json_link">Open /health JSON</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="system-card-head">
+              <h3 data-i18n="system_status_title">Backend Connection</h3>
+              <button type="button" id="about-health-btn" class="btn btn-sm btn-primary" data-i18n="check_health_btn">
+                Check /health
+              </button>
+            </div>
+            <p id="status-text" class="status-text" data-i18n="status_not_checked">Not checked yet.</p>
+            <pre id="health-output" class="code-output" hidden></pre>
+            <p class="meta-note" data-i18n="postgres_optional_note">
+              PostgreSQL is optional in this starter setup; the FastAPI backend runs independently without a database connection.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>ArogyaMitra AI</strong>
+        <p class="footer-tagline">Your health, your language, your voice.</p>
+      </div>
+      <p class="footer-disclaimer" data-i18n="footer_disclaimer">
+        General health information only. Does not diagnose medical conditions or prescribe medicines. Prototype features are labeled clearly.
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
